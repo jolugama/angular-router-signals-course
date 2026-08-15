@@ -11,11 +11,11 @@ export function searchLessons(req: Request, res: Response) {
 
     const queryParams:any = req.query;
 
-    const courseUrl = queryParams.courseUrl,
-          filter = queryParams.filter || '',
-          sortOrder = queryParams.sortOrder || 'asc',
-          pageNumber = parseInt(queryParams.pageNumber) || 0,
-          pageSize = parseInt(queryParams.pageSize) || 3;
+    const courseUrl = typeof queryParams.courseUrl === 'string' ? queryParams.courseUrl : '',
+          filter = typeof queryParams.filter === 'string' ? queryParams.filter : '',
+          sortOrder = queryParams.sortOrder === 'desc' ? 'desc' : 'asc',
+          pageNumber = Math.max(parseInt(queryParams.pageNumber) || 0, 0),
+          pageSize = Math.min(Math.max(parseInt(queryParams.pageSize) || 3, 1), 100);
 
   const courses:any = Object.values(COURSES);
 
@@ -24,6 +24,10 @@ export function searchLessons(req: Request, res: Response) {
   let lessons;
 
     if (courseUrl) {
+      if (!course) {
+        res.status(404).json({message: 'Course not found.'});
+        return;
+      }
      lessons = Object.values(LESSONS).filter(lesson => lesson.courseId == course.id).sort((l1, l2) => l1.id - l2.id);
     }
     else {
@@ -31,7 +35,8 @@ export function searchLessons(req: Request, res: Response) {
     }
 
     if (filter) {
-       lessons = lessons.filter(lesson => lesson.description.trim().toLowerCase().search(filter.toLowerCase()) >= 0);
+       const searchTerm = filter.trim().toLowerCase();
+       lessons = lessons.filter(lesson => lesson.description.trim().toLowerCase().includes(searchTerm));
     }
 
     if (sortOrder == "desc") {
