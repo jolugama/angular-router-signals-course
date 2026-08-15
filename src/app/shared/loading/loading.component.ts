@@ -1,7 +1,6 @@
 import {Component, effect, inject, input} from '@angular/core';
-import {toSignal} from '@angular/core/rxjs-interop';
-import {filter} from 'rxjs';
 import {LoadingService} from './loading.service';
+import {routerEventSignal} from '../utils/router-events';
 import {
     NavigationCancel,
     NavigationEnd,
@@ -27,17 +26,10 @@ export class LoadingComponent {
 
     readonly router = inject(Router);
 
-  private readonly navStart = toSignal(
-    this.router.events.pipe(
-      filter(e => [NavigationStart, RouteConfigLoadStart].some(T => e instanceof T))
-    )
-  );
+  private readonly navStart = routerEventSignal(this.router, [NavigationStart, RouteConfigLoadStart]);
 
-  private readonly navEnd = toSignal(
-    this.router.events.pipe(
-      filter(e => [NavigationEnd, NavigationError, NavigationCancel, RouteConfigLoadEnd].some(T => e instanceof T))
-    )
-  );
+  private readonly navEnd = routerEventSignal(this.router,
+    [NavigationEnd, NavigationError, NavigationCancel, RouteConfigLoadEnd]);
 
   constructor() {
     effect(() => {

@@ -1,8 +1,9 @@
-import {Component, computed, effect, inject, input, OnDestroy, signal} from '@angular/core';
+import {Component, computed, effect, inject, input, signal} from '@angular/core';
 import {RouterLink, RouterOutlet} from '@angular/router';
 import {Title} from '@angular/platform-browser';
 import {Course} from '../model/course';
 import {LessonProgressService} from '../services/lesson-progress.service';
+import {logLifecycle} from '../../shared/utils/lifecycle-logging';
 
 export type CaptionsConfig = { captionsEnabled: boolean };
 
@@ -16,7 +17,7 @@ export type CaptionsConfig = { captionsEnabled: boolean };
     RouterLink
   ],
 })
-export class CourseComponent implements OnDestroy {
+export class CourseComponent {
 
   readonly course = input.required<Course>();
   readonly couponCode = input<string>();
@@ -36,7 +37,7 @@ export class CourseComponent implements OnDestroy {
   );
 
   constructor() {
-    console.log('[Course] created');
+    logLifecycle('Course');
     effect(() => {
       const course = this.course();
       this.title.setTitle(course.description);
@@ -50,9 +51,5 @@ export class CourseComponent implements OnDestroy {
 
   onDeactivate(component) {
     console.log('[Course outlet] deactivated:', component);
-  }
-
-  ngOnDestroy() {
-    console.log('[Course] destroyed');
   }
 }

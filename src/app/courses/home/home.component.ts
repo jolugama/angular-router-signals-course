@@ -1,6 +1,6 @@
 import {Component, inject, computed} from '@angular/core';
 import {RouterLink} from '@angular/router';
-import {sortCoursesBySeqNo} from '../model/course';
+import {sortedCoursesBySeqNo} from '../model/course';
 import {CoursesService} from '../services/courses.service';
 import {CoursesCardListComponent} from '../courses-card-list/courses-card-list.component';
 
@@ -15,9 +15,7 @@ export class HomeComponent {
 
     private coursesResource = this.coursesService.allCourses();
 
-    readonly courses = computed(() =>
-        [...(this.coursesResource.value() ?? [])].sort(sortCoursesBySeqNo)
-    );
+    readonly courses = computed(() => sortedCoursesBySeqNo(this.coursesResource.value()));
 
     reloadCourses() {
         this.coursesResource.reload();

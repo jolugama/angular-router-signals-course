@@ -1,7 +1,8 @@
-import {Component, inject, input, OnDestroy} from '@angular/core';
+import {Component, inject, input} from '@angular/core';
 import {RouterLink} from '@angular/router';
 import {LessonSummary} from '../model/lesson-summary';
 import {LessonProgressService} from '../services/lesson-progress.service';
+import {logLifecycle} from '../../shared/utils/lifecycle-logging';
 
 @Component({
     selector: 'lessons-list',
@@ -11,15 +12,11 @@ import {LessonProgressService} from '../services/lesson-progress.service';
     RouterLink
   ],
 })
-export class LessonsListComponent implements OnDestroy {
+export class LessonsListComponent {
     readonly lessons = input<LessonSummary[]>([]);
     protected readonly progress = inject(LessonProgressService);
 
     constructor() {
-        console.log('[LessonsList] created');
-    }
-
-    ngOnDestroy() {
-        console.log('[LessonsList] destroyed');
+        logLifecycle('LessonsList');
     }
 }

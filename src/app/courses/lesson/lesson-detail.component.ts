@@ -1,10 +1,11 @@
-import {Component, effect, inject, input, OnDestroy, Signal} from '@angular/core';
+import {Component, effect, inject, input, Signal} from '@angular/core';
 import {ActivatedRoute, Router, RouterLink, ROUTER_OUTLET_DATA} from '@angular/router';
 import {Title} from '@angular/platform-browser';
 import {LessonDetail} from '../model/lesson-detail';
 import {LessonProgressService} from '../services/lesson-progress.service';
 import {VideoPlaceholderComponent} from '../../shared/video-placeholder/video-placeholder.component';
 import {CaptionsConfig} from "../course/course.component";
+import {logLifecycle} from '../../shared/utils/lifecycle-logging';
 
 @Component({
     selector: 'lesson',
@@ -12,7 +13,7 @@ import {CaptionsConfig} from "../course/course.component";
     styleUrls: ['./lesson-detail.component.css'],
   imports: [VideoPlaceholderComponent, RouterLink],
 })
-export class LessonDetailComponent implements OnDestroy {
+export class LessonDetailComponent {
     private readonly title = inject(Title);
     private readonly progress = inject(LessonProgressService);
 
@@ -25,7 +26,7 @@ export class LessonDetailComponent implements OnDestroy {
   private readonly router = inject(Router);
 
     constructor() {
-        console.log('[LessonDetail] created');
+        logLifecycle('LessonDetail');
         effect(() => {
             const lesson = this.lesson();
             if (lesson) {
@@ -39,9 +40,5 @@ export class LessonDetailComponent implements OnDestroy {
         await this.router.navigate(["."], {
           relativeTo: this.route
         });
-    }
-
-    ngOnDestroy() {
-        console.log('[LessonDetail] destroyed');
     }
 }

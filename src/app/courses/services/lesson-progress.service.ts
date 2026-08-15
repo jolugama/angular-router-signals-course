@@ -1,6 +1,6 @@
 import {computed, inject, Injectable, Service, signal} from '@angular/core';
 import {HttpClient, httpResource} from '@angular/common/http';
-import {firstValueFrom} from 'rxjs';
+import {putAndReload} from '../../shared/utils/http';
 
 @Injectable()
 export class LessonProgressService {
@@ -28,17 +28,22 @@ export class LessonProgressService {
 
     async markVisited(seqNo: number) {
         if (this.visited().has(seqNo)) return;
-        const updated = [...this.visited(), seqNo];
-        await firstValueFrom(this.http.put(`/api/progress/${this.courseUrl()}`, {visited: updated}));
-        this.progressResource.reload();
+        await this.saveVisited([...this.visited(), seqNo]);
     }
 
     async toggleVisited(seqNo: number) {
         const current = this.visited();
-        const updated = current.has(seqNo)
+        await this.saveVisited(current.has(seqNo)
             ? [...current].filter(n => n !== seqNo)
-            : [...current, seqNo];
-        await firstValueFrom(this.http.put(`/api/progress/${this.courseUrl()}`, {visited: updated}));
-        this.progressResource.reload();
+            : [...current, seqNo]);
+    }
+
+    private async saveVisited(visited: number[]) {
+        await putAndReload(
+            this.http,
+            `/api/progress/${this.courseUrl()}`,
+            {visited},
+            this.progressResource
+        );
     }
 }

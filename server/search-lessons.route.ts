@@ -2,8 +2,8 @@
 
 
 import {Request, Response} from 'express';
-import {COURSES, LESSONS} from "./db-data";
-import {setTimeout} from "timers";
+import {LESSONS} from "./db-data";
+import {findLessonsByCourseUrl, sendDelayed} from "./route-utils";
 
 
 
@@ -17,14 +17,10 @@ export function searchLessons(req: Request, res: Response) {
           pageNumber = parseInt(queryParams.pageNumber) || 0,
           pageSize = parseInt(queryParams.pageSize) || 3;
 
-  const courses:any = Object.values(COURSES);
-
-  const course = courses.find(course => course.url == courseUrl);
-
   let lessons;
 
     if (courseUrl) {
-     lessons = Object.values(LESSONS).filter(lesson => lesson.courseId == course.id).sort((l1, l2) => l1.id - l2.id);
+     lessons = findLessonsByCourseUrl(courseUrl).sort((l1, l2) => l1.id - l2.id);
     }
     else {
         lessons = Object.values(LESSONS);
@@ -47,9 +43,7 @@ export function searchLessons(req: Request, res: Response) {
       return newLesson;
     });
 
-    setTimeout(() => {
-        res.status(200).json({payload: lessonsPage});
-    }, 600);
+    sendDelayed(res, {payload: lessonsPage}, 600);
 
 
 }

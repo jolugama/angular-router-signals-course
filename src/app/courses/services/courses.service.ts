@@ -1,9 +1,10 @@
 import {Service, inject, Signal} from '@angular/core';
 import {HttpClient, httpResource} from '@angular/common/http';
 import {firstValueFrom} from 'rxjs';
-import {Course, CoursesResponse} from '../model/course';
+import {Course} from '../model/course';
 import {LessonDetail} from '../model/lesson-detail';
-import {LessonsResponse, LessonSummary} from '../model/lesson-summary';
+import {LessonSummary} from '../model/lesson-summary';
+import {extractPayload} from '../../shared/utils/http';
 
 @Service()
 export class CoursesService {
@@ -11,7 +12,7 @@ export class CoursesService {
 
     allCourses() {
         return httpResource<Course[]>(() => '/api/courses', {
-            parse: (res) => (res as CoursesResponse).payload,
+            parse: extractPayload<Course>,
         });
     }
 
@@ -24,7 +25,7 @@ export class CoursesService {
             url: '/api/lessons',
             params: {pageSize: '10000', courseUrl: courseUrl()},
         }), {
-            parse: (res) => (res as LessonsResponse).payload,
+            parse: extractPayload<LessonSummary>,
         });
     }
 
@@ -40,7 +41,7 @@ export class CoursesService {
             url: '/api/lessons',
             params: {filter: search(), pageSize: '100'},
         }), {
-            parse: (res) => (res as LessonsResponse).payload,
+            parse: extractPayload<LessonSummary>,
         });
     }
 

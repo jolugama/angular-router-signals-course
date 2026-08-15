@@ -2,6 +2,7 @@
 
 import {Request, Response} from 'express';
 import {COURSES} from "./db-data";
+import {findCourse, sendDelayed} from "./route-utils";
 
 
 
@@ -13,14 +14,7 @@ export function getAllCourses(req: Request, res: Response) {
     return;
 */
 
-
-
-        setTimeout(() => {
-
-             res.status(200).json({payload:Object.values(COURSES)});
-
-        }, 400);
-
+    sendDelayed(res, {payload: Object.values(COURSES)}, 400);
 
 }
 
@@ -29,17 +23,6 @@ export function getCourseByUrl(req: Request, res: Response) {
 
     const ref = req.params["id"];
 
-    const courses: any = Object.values(COURSES);
-
-    const course = /^\d+$/.test(ref)
-        ? COURSES[Number(ref)]
-        : courses.find(c => c.url === ref);
-
-    setTimeout(() => {
-
-        res.status(200).json(course);
-
-    }, 800);
-
+    sendDelayed(res, findCourse(ref), 800);
 
 }
