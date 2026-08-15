@@ -35,6 +35,11 @@ export function getCourseByUrl(req: Request, res: Response) {
         ? COURSES[Number(ref)]
         : courses.find(c => c.url === ref);
 
+    if (!course) {
+        res.status(404).json({message: `Course not found: ${ref}`});
+        return;
+    }
+
     setTimeout(() => {
 
         res.status(200).json(course);

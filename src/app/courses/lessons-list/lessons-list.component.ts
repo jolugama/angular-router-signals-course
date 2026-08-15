@@ -19,6 +19,14 @@ export class LessonsListComponent implements OnDestroy {
         console.log('[LessonsList] created');
     }
 
+    async toggleVisited(seqNo: number) {
+        try {
+            await this.progress.toggleVisited(seqNo);
+        } catch (error) {
+            console.error('[LessonsList] could not update the lesson progress', error);
+        }
+    }
+
     ngOnDestroy() {
         console.log('[LessonsList] destroyed');
     }

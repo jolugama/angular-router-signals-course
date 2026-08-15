@@ -17,6 +17,7 @@ export class LessonProgressService {
 
     readonly visited = computed(() => new Set(this.progressResource.value() ?? []));
     readonly visitedCount = computed(() => this.visited().size);
+    readonly loadError = this.progressResource.error;
 
     initialize(courseUrl: string) {
         this.courseUrl.set(courseUrl);
@@ -28,9 +29,7 @@ export class LessonProgressService {
 
     async markVisited(seqNo: number) {
         if (this.visited().has(seqNo)) return;
-        const updated = [...this.visited(), seqNo];
-        await firstValueFrom(this.http.put(`/api/progress/${this.courseUrl()}`, {visited: updated}));
-        this.progressResource.reload();
+        await this.saveVisited([...this.visited(), seqNo]);
     }
 
     async toggleVisited(seqNo: number) {
@@ -38,7 +37,15 @@ export class LessonProgressService {
         const updated = current.has(seqNo)
             ? [...current].filter(n => n !== seqNo)
             : [...current, seqNo];
-        await firstValueFrom(this.http.put(`/api/progress/${this.courseUrl()}`, {visited: updated}));
-        this.progressResource.reload();
+        await this.saveVisited(updated);
+    }
+
+    private async saveVisited(visited: number[]) {
+        try {
+            await firstValueFrom(this.http.put(`/api/progress/${this.courseUrl()}`, {visited}));
+        } finally {
+            // resync with the server, both after a successful save and after a failed one
+            this.progressResource.reload();
+        }
     }
 }

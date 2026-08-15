@@ -148,3 +148,10 @@
     border-radius: 3px;
     transition: width 0.3s ease;
 }
+
+.course-progress-error {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-error);
+    margin: 0 0 8px;
+}

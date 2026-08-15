@@ -4,6 +4,10 @@
         <p class="hero-subtitle">Master modern Angular routing with signals, standalone components and zoneless change detection.</p>
     </div>
 
+    @if (loadError()) {
+        <div class="courses-error" role="alert">The courses could not be loaded.</div>
+    }
+
     <div class="course-list">
         @for (course of courses(); track course.id) {
             <a class="course-row">

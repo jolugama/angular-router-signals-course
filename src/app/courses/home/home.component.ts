@@ -19,6 +19,8 @@ export class HomeComponent {
         [...(this.coursesResource.value() ?? [])].sort(sortCoursesBySeqNo)
     );
 
+    readonly loadError = this.coursesResource.error;
+
     reloadCourses() {
         this.coursesResource.reload();
     }

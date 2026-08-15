@@ -12,7 +12,11 @@ export class DevToolbarComponent {
     private readonly router = inject(Router);
 
     async toggle(flag: string) {
-        await this.flags.toggle(flag);
+        try {
+            await this.flags.toggle(flag);
+        } catch (error) {
+            console.error(`[DevToolbar] could not toggle the ${flag} feature flag`, error);
+        }
     }
 
     async demoError() {

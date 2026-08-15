@@ -30,7 +30,8 @@ export class LessonDetailComponent implements OnDestroy {
             const lesson = this.lesson();
             if (lesson) {
                 this.title.setTitle(lesson.description);
-                this.progress.markVisited(lesson.seqNo);
+                this.progress.markVisited(lesson.seqNo)
+                    .catch(error => console.error('[LessonDetail] could not mark the lesson as visited', error));
             }
         });
     }

@@ -19,8 +19,12 @@ export class AuthService {
 
     constructor() {
         const stored = localStorage.getItem(AUTH_DATA);
-        if (stored) {
+        if (!stored) return;
+        try {
             this._user.set(JSON.parse(stored));
+        } catch (error) {
+            console.error('[AuthService] discarding corrupted stored user data', error);
+            localStorage.removeItem(AUTH_DATA);
         }
     }
 

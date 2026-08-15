@@ -42,9 +42,13 @@ export class CourseEditComponent implements ConfirmRouteExit {
         required(s.longDescription, {message: 'Long description is required'});
     });
 
-    save() {
-        submit(this.courseForm, async () => {
-            await this.coursesService.saveCourse(this.course().id, this.model());
+    async save() {
+        await submit(this.courseForm, async () => {
+            try {
+                await this.coursesService.saveCourse(this.course().id, this.model());
+            } catch (error) {
+                console.error('[CourseEditComponent] could not save the course', error);
+            }
         });
     }
 

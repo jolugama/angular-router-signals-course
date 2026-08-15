@@ -10,7 +10,5 @@ export const lessonsResolver: ResolveFn<LessonSummary[]> = async (route) => {
   const res = await firstValueFrom(
     http.get<LessonsResponse>('/api/lessons', {params: {pageSize: '10000', courseUrl}})
   );
-  return res.payload;
+  return res?.payload ?? [];
 };
-
-

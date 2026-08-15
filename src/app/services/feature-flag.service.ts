@@ -1,4 +1,4 @@
-import {inject, Service} from '@angular/core';
+import {effect, inject, Service} from '@angular/core';
 import {HttpClient, httpResource} from '@angular/common/http';
 import {firstValueFrom} from 'rxjs';
 
@@ -13,6 +13,17 @@ export class FeatureFlagService {
     );
 
     readonly flags = this.flagsResource.value;
+    readonly loadError = this.flagsResource.error;
+
+    constructor() {
+        effect(() => {
+            const error = this.loadError();
+            if (error) {
+                // without this, canMatch guards would silently treat every flag as disabled
+                console.error('[FeatureFlagService] feature flags could not be loaded, all flags are disabled', error);
+            }
+        });
+    }
 
     isEnabled(flag: string): boolean {
         return this.flags()?.[flag] ?? false;
