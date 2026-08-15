@@ -6,6 +6,7 @@ import {LoadingComponent} from './shared/loading/loading.component';
 import {ConfirmDialogComponent} from './shared/confirm-dialog/confirm-dialog.component';
 import {NgLogoComponent} from './shared/ng-logo/ng-logo.component';
 import {DevToolbarComponent} from './shared/dev-toolbar/dev-toolbar.component';
+import {environment} from '../environments/environment';
 
 @Component({
     selector: 'app-root',
@@ -24,6 +25,8 @@ import {DevToolbarComponent} from './shared/dev-toolbar/dev-toolbar.component';
 })
 export class AppComponent {
     readonly auth = inject(AuthService);
+
+    protected readonly showDevToolbar = !environment.production;
 
     protected readonly editingCourse = isActive('/courses/edit-course', inject(Router));
 

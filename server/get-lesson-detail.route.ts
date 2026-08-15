@@ -12,11 +12,21 @@ export function findLessonDetail(req: Request, res: Response) {
 
   const course = courses.find(course => course.url == courseUrl);
 
+  if (!course || !Number.isInteger(lessonSeqNo)) {
+    res.status(404).json({message: 'Lesson not found.'});
+    return;
+  }
+
   const lessons = Object.values(LESSONS).filter(lesson => lesson.courseId == course.id);
 
   const lessonIndex = lessons.findIndex(lesson => lesson.seqNo == lessonSeqNo);
 
-  const lesson = lessons[lessonIndex];
+  if (lessonIndex < 0) {
+    res.status(404).json({message: 'Lesson not found.'});
+    return;
+  }
+
+  const lesson = {...lessons[lessonIndex]};
 
   lesson['first'] = (lessonIndex == 0);
   lesson['last'] = (lessonIndex == lessons.length - 1);

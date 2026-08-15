@@ -15,9 +15,18 @@ const app: Application = express();
 
 const cors = require('cors');
 
-app.use(cors({origin: true}));
+const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS ?? 'http://localhost:4200,http://127.0.0.1:4200')
+    .split(',')
+    .map(origin => origin.trim())
+    .filter(origin => !!origin);
 
-app.use(bodyParser.json());
+app.use(cors({
+    origin: ALLOWED_ORIGINS,
+    methods: ['GET', 'PUT', 'POST', 'OPTIONS'],
+    credentials: false
+}));
+
+app.use(bodyParser.json({limit: '100kb'}));
 
 app.route('/api/courses').get(getAllCourses);
 

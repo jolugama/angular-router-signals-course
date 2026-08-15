@@ -63,4 +63,6 @@
 
 <router-outlet name="chat" />
 
-<dev-toolbar />
+@if (showDevToolbar) {
+    <dev-toolbar />
+}
