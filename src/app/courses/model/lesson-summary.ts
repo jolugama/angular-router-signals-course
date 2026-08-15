@@ -1,3 +1,5 @@
+import {PayloadResponse} from '../../shared/utils/http';
+
 export type LessonSummary = {
     id: number;
     description: string;
@@ -6,6 +8,4 @@ export type LessonSummary = {
     courseId: number;
 }
 
-export type LessonsResponse = {
-    payload: LessonSummary[];
-}
+export type LessonsResponse = PayloadResponse<LessonSummary>;

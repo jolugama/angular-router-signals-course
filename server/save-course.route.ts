@@ -1,6 +1,6 @@
 import {Request, Response} from 'express';
 import {COURSES} from "./db-data";
-import {setTimeout} from 'timers';
+import {sendDelayed} from "./route-utils";
 
 
 export function saveCourse(req: Request, res: Response) {
@@ -26,11 +26,7 @@ export function saveCourse(req: Request, res: Response) {
 
     console.log("new course version", newCourse);
 
-    setTimeout(() => {
-
-        res.status(200).json(COURSES[id]);
-
-    }, 2000);
+    sendDelayed(res, COURSES[id], 2000);
 
 
 

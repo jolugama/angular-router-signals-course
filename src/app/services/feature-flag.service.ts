@@ -1,6 +1,6 @@
 import {inject, Service} from '@angular/core';
 import {HttpClient, httpResource} from '@angular/common/http';
-import {firstValueFrom} from 'rxjs';
+import {putAndReload} from '../shared/utils/http';
 
 type FeatureFlags = Record<string, boolean>;
 
@@ -25,7 +25,6 @@ export class FeatureFlagService {
     async toggle(flag: string) {
         const current = this.flags() ?? {};
         const updated = {...current, [flag]: !current[flag]};
-        await firstValueFrom(this.http.put<FeatureFlags>('/api/feature-flags', updated));
-        this.flagsResource.reload();
+        await putAndReload(this.http, '/api/feature-flags', updated, this.flagsResource);
     }
 }
