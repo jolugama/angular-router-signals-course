@@ -20,6 +20,9 @@
                 </div>
 
                 <div class="course-progress">
+                    @if (progress.loadError()) {
+                        <p class="course-progress-error">Your progress could not be loaded.</p>
+                    }
                     <div class="course-progress-header">
                         <span class="course-progress-label">Your progress</span>
                         <span class="course-progress-count">{{ progress.visitedCount() }} / {{ course().lessonsCount }}</span>

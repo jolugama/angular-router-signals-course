@@ -2,7 +2,9 @@ import {Component, inject, signal} from '@angular/core';
 import {form, FormField, submit, required, email} from '@angular/forms/signals';
 import {NgLogoComponent} from '../shared/ng-logo/ng-logo.component';
 import {Router} from '@angular/router';
+import {HttpErrorResponse} from '@angular/common/http';
 import {AuthService} from '../services/auth.service';
+import {MessagesService} from '../shared/messages/messages.service';
 
 @Component({
     selector: 'login',
@@ -14,6 +16,8 @@ export class LoginComponent {
     private auth = inject(AuthService);
 
   private router = inject(Router);
+
+  private messages = inject(MessagesService);
 
     protected readonly model = signal({
         email: 'test@angular-university.io',
@@ -28,9 +32,17 @@ export class LoginComponent {
 
     async login() {
         await submit(this.loginForm, async () => {
-            await this.auth.login(this.model().email, this.model().password);
-          const {returnUrl = '/courses'} = this.router.lastSuccessfulNavigation()?.extras?.state ?? {};
-          await this.router.navigateByUrl(returnUrl, {replaceUrl: true});
+            try {
+                await this.auth.login(this.model().email, this.model().password);
+            } catch (error) {
+                console.error('[LoginComponent] login failed', error);
+                if (error instanceof HttpErrorResponse && error.status === 403) {
+                    this.messages.showErrors('Invalid email or password. Please try again.');
+                }
+                return;
+            }
+            const {returnUrl = '/courses'} = this.router.lastSuccessfulNavigation()?.extras?.state ?? {};
+            await this.router.navigateByUrl(returnUrl, {replaceUrl: true});
         });
     }
 }

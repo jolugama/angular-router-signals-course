@@ -11,9 +11,11 @@ import {
   withRouterConfig,
   withViewTransitions,
 } from '@angular/router';
-import {provideHttpClient, withInterceptorsFromDi} from '@angular/common/http';
+import {HttpErrorResponse, provideHttpClient, withInterceptors, withInterceptorsFromDi} from '@angular/common/http';
 import {routes} from './app.routes';
 import {CustomPreloadingStrategy} from './services/custom-preloading.strategy';
+import {httpErrorInterceptor} from './shared/messages/http-error.interceptor';
+import {MessagesService} from './shared/messages/messages.service';
 
 export const appConfig: ApplicationConfig = {
     providers: [
@@ -34,17 +36,22 @@ export const appConfig: ApplicationConfig = {
           scrollPositionRestoration: 'enabled',
           anchorScrolling: 'enabled'
         }),
-        /*
-        withNavigationErrorHandler((error: NavigationError) => {
-          console.error('Navigation error:', error);
+        withNavigationErrorHandler((navigationError: NavigationError) => {
+          console.error('Navigation error:', navigationError);
+          // HTTP failures are already reported by the httpErrorInterceptor
+          if (!(navigationError.error instanceof HttpErrorResponse)) {
+            inject(MessagesService).showErrors(
+              `Could not navigate to ${navigationError.url}: ${navigationError.error?.message ?? navigationError.error}`
+            );
+          }
+          /*
            const router = inject(Router);
            return new RedirectCommand(router.parseUrl('/page-not-found'));
+           */
         }),
-
-         */
       ),
       provideZonelessChangeDetection(),
-      provideHttpClient(withInterceptorsFromDi()),
+      provideHttpClient(withInterceptors([httpErrorInterceptor]), withInterceptorsFromDi()),
     ]
 };
 

@@ -21,6 +21,11 @@ export function searchLessons(req: Request, res: Response) {
 
   const course = courses.find(course => course.url == courseUrl);
 
+  if (courseUrl && !course) {
+    res.status(404).json({message: `Course not found: ${courseUrl}`});
+    return;
+  }
+
   let lessons;
 
     if (courseUrl) {

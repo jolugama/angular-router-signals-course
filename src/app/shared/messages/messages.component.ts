@@ -23,5 +23,6 @@ export class MessagesComponent {
 
     onClose() {
         this.showMessages.set(false);
+        this.messagesService.clear();
     }
 }

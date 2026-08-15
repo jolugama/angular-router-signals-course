@@ -8,4 +8,8 @@ export class MessagesService {
     showErrors(...errors: string[]) {
         this._errors.set(errors);
     }
+
+    clear() {
+        this._errors.set([]);
+    }
 }

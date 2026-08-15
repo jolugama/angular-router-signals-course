@@ -15,6 +15,16 @@ export function saveCourse(req: Request, res: Response) {
     const id = req.params["id"],
         changes = req.body;
 
+    if (!COURSES[id]) {
+        res.status(404).json({message: `Course not found: ${id}`});
+        return;
+    }
+
+    if (!changes || typeof changes !== 'object' || Array.isArray(changes)) {
+        res.status(400).json({message: 'The request body must contain the course changes'});
+        return;
+    }
+
     console.log("Saving course changes", id, JSON.stringify(changes));
 
     const newCourse = {

@@ -16,4 +16,6 @@ export class HomeV2Component {
     readonly courses = computed(() =>
         [...(this.coursesResource.value() ?? [])].sort(sortCoursesBySeqNo)
     );
+
+    readonly loadError = this.coursesResource.error;
 }

@@ -9,6 +9,16 @@
         </div>
     </div>
 
+    @if (loadError()) {
+        <div class="courses-error" role="alert">
+            <p class="courses-error-text">The courses could not be loaded.</p>
+            <button class="btn btn-primary" type="button" (click)="reloadCourses()">
+                <span class="material-icons">refresh</span>
+                Retry
+            </button>
+        </div>
+    }
+
     <courses-card-list
         [courses]="courses()"
         (coursesChanged)="reloadCourses()" />

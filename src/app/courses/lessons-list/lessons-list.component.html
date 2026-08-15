@@ -22,7 +22,7 @@
                             <td class="col-seq">{{ lesson.seqNo }}</td>
                             <td class="col-desc">{{ lesson.description }}</td>
                             <td class="col-dur">{{ lesson.duration }}</td>
-                            <td class="col-done" (click)="$event.stopPropagation(); progress.toggleVisited(lesson.seqNo)">
+                            <td class="col-done" (click)="$event.stopPropagation(); toggleVisited(lesson.seqNo)">
                                 <span class="material-icons done-icon" [class.visited]="progress.isVisited(lesson.seqNo)">
                                     {{ progress.isVisited(lesson.seqNo) ? 'check_circle' : 'radio_button_unchecked' }}
                                 </span>
